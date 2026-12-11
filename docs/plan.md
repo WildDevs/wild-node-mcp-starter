@@ -1,6 +1,6 @@
 # Wild MCP Starters: v1 Plan
 
-Status: Node implementation complete; Python implementation pending.
+Status: Node and Python implementations complete; v0.1.0 release pending.
 
 This is the shared v1 plan for two separate repositories:
 
