@@ -21,18 +21,36 @@ token. Use it for container and proxy health checks.
 
 ## PM2
 
-`ecosystem.config.cjs` starts the HTTP transport with one process. Set the
-secret in the environment, not in the file:
+PM2 is the native process-manager path; Docker is optional. `ecosystem.config.cjs`
+starts the HTTP transport with one fork process on loopback:
 
 ```bash
+npm ci
+npm run build
 export MCP_AUTH_TOKEN='replace-with-at-least-32-characters'
 pm2 start ecosystem.config.cjs
 pm2 save
 ```
 
+The file reads `MCP_HTTP_HOST`, `MCP_HTTP_PORT`, `MCP_TRANSPORT` and `LOG_LEVEL`
+from the environment and defaults to `127.0.0.1:3000` with HTTP enabled. Keep
+`MCP_AUTH_TOKEN` in the environment, not in the file. To publish through a proxy,
+set `MCP_HTTP_HOST=0.0.0.0`, `MCP_HTTP_ALLOWED_HOSTS` and a token.
+
+PM2 captures the environment when the process starts. After changing an
+environment variable, reload with the current shell environment:
+
+```bash
+pm2 reload wild-node-mcp --update-env
+```
+
 The HTTP rate limiter is held in process memory. Keep one instance unless the
 rate limit is enforced at the proxy as well. PM2 sends `SIGINT` on stop and the
-server closes the HTTP listener and MCP handler before exiting.
+server closes the HTTP listener and MCP handler before exiting. Use `pm2 logs
+wild-node-mcp` to watch stderr; protocol frames stay on stdout.
+
+To enable startup on boot, run `pm2 startup` once and follow its printed command,
+then `pm2 save`.
 
 ## Reverse proxy
 

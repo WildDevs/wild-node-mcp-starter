@@ -42,6 +42,10 @@
     "test:coverage": "vitest run --coverage",
     "test:contract": "vitest run tests/contract",
     "inspect": "npx @modelcontextprotocol/inspector",
+    "pm2:start": "pm2 start ecosystem.config.cjs",
+    "pm2:reload": "pm2 reload wild-node-mcp --update-env",
+    "pm2:stop": "pm2 stop wild-node-mcp",
+    "pm2:logs": "pm2 logs wild-node-mcp",
     "audit:prod": "npm audit --omit=dev --audit-level=high",
     "ci": "npm run lint && npm run format && npm run typecheck && npm run test && npm run build && npm run audit:prod"
   },
