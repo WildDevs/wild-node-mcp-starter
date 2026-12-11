@@ -1,0 +1,89 @@
+{
+  "tools": ["echo", "get_time", "read_note", "http_get"],
+  "cases": [
+    {
+      "name": "echo empty",
+      "tool": "echo",
+      "input": { "message": "" },
+      "expect": { "isError": false, "text": "" }
+    },
+    {
+      "name": "echo unicode",
+      "tool": "echo",
+      "input": { "message": "Grüße, 世界" },
+      "expect": { "isError": false, "text": "Grüße, 世界" }
+    },
+    {
+      "name": "get_time UTC",
+      "tool": "get_time",
+      "input": {},
+      "expect": { "isError": false, "structured": { "timeZone": "UTC" } }
+    },
+    {
+      "name": "get_time named zone",
+      "tool": "get_time",
+      "input": { "timezone": "Europe/Berlin" },
+      "expect": { "isError": false, "structured": { "timeZone": "Europe/Berlin" } }
+    },
+    {
+      "name": "get_time invalid zone",
+      "tool": "get_time",
+      "input": { "timezone": "Mars/Olympus" },
+      "expect": { "isError": true, "errorCode": "INVALID_INPUT" }
+    },
+    {
+      "name": "read_note existing",
+      "tool": "read_note",
+      "input": { "name": "welcome" },
+      "expect": { "isError": false, "structured": { "name": "welcome", "title": "Welcome" } }
+    },
+    {
+      "name": "read_note missing",
+      "tool": "read_note",
+      "input": { "name": "does-not-exist" },
+      "expect": { "isError": true, "errorCode": "NOT_FOUND" }
+    },
+    {
+      "name": "read_note traversal",
+      "tool": "read_note",
+      "input": { "name": "../secret" },
+      "expect": { "isError": true, "errorCode": "BLOCKED" }
+    },
+    {
+      "name": "read_note absolute",
+      "tool": "read_note",
+      "input": { "name": "/etc/passwd" },
+      "expect": { "isError": true, "errorCode": "BLOCKED" }
+    },
+    {
+      "name": "http_get allowlisted",
+      "tool": "http_get",
+      "input": { "url": "https://example.com/data" },
+      "expect": {
+        "isError": false,
+        "structured": { "status": 200, "contentType": "text/plain", "body": "fixture response" }
+      },
+      "mockHttp": { "status": 200, "contentType": "text/plain", "body": "fixture response" }
+    },
+    {
+      "name": "http_get blocked host",
+      "tool": "http_get",
+      "input": { "url": "https://evil.example.net/" },
+      "expect": { "isError": true, "errorCode": "BLOCKED" }
+    },
+    {
+      "name": "http_get redirect to blocked host",
+      "tool": "http_get",
+      "input": { "url": "https://example.com/redirect" },
+      "expect": { "isError": true, "errorCode": "BLOCKED" },
+      "mockHttp": { "status": 302, "location": "https://evil.example.net/" }
+    },
+    {
+      "name": "http_get timeout",
+      "tool": "http_get",
+      "input": { "url": "https://example.com/slow" },
+      "expect": { "isError": true, "errorCode": "TIMEOUT" },
+      "mockHttp": { "timeout": true }
+    }
+  ]
+}

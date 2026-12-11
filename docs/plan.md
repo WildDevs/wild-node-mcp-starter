@@ -1,13 +1,13 @@
 # Wild MCP Starters: v1 Plan
 
-Status: planning. No implementation yet.
+Status: Node implementation complete; Python implementation pending.
 
 This is the shared v1 plan for two separate repositories:
 
-| Repository | Runtime | Server SDK |
-| --- | --- | --- |
-| `WildDevs/wild-node-mcp-starter` | Node.js 24+, TypeScript | `@modelcontextprotocol/server` 2.x |
-| `WildDevs/wild-python-mcp-starter` | Python 3.12+ | `mcp` 2.x, `MCPServer` |
+| Repository                         | Runtime                 | Server SDK                         |
+| ---------------------------------- | ----------------------- | ---------------------------------- |
+| `WildDevs/wild-node-mcp-starter`   | Node.js 24+, TypeScript | `@modelcontextprotocol/server` 2.x |
+| `WildDevs/wild-python-mcp-starter` | Python 3.12+            | `mcp` 2.x, `MCPServer`             |
 
 The repositories stay separate. They share one tool contract, one security
 baseline and one acceptance suite so users get the same server in either
@@ -67,12 +67,12 @@ generator. It uses the official SDK and keeps the application code small.
 v1 exposes four read-only tools. No tool writes files, runs commands or changes
 external state.
 
-| Tool | Input | Output | Purpose |
-| --- | --- | --- | --- |
-| `echo` | `message: string` | the same text | transport and client smoke test |
-| `get_time` | `timezone?: string` | ISO 8601 timestamp, zone name | deterministic SDK/schema demo |
-| `read_note` | `name: string` | note title and body | path-safe local data access |
-| `http_get` | `url: string` | status, content type, truncated body | allowlisted, SSRF-resistant HTTP |
+| Tool        | Input               | Output                               | Purpose                          |
+| ----------- | ------------------- | ------------------------------------ | -------------------------------- |
+| `echo`      | `message: string`   | the same text                        | transport and client smoke test  |
+| `get_time`  | `timezone?: string` | ISO 8601 timestamp, zone name        | deterministic SDK/schema demo    |
+| `read_note` | `name: string`      | note title and body                  | path-safe local data access      |
+| `http_get`  | `url: string`       | status, content type, truncated body | allowlisted, SSRF-resistant HTTP |
 
 ### 4.1 Output contract
 
@@ -137,18 +137,18 @@ not done until every case passes.
 The starter treats the model, its inputs and every upstream response as
 untrusted.
 
-| Threat | Control |
-| --- | --- |
-| Path traversal / symlink escape | Resolve the note path against a fixed root, reject `..`, absolute paths and escapes after `realpath`; test all cases |
-| SSRF | Exact host allowlist, HTTPS by default, no redirects to unlisted hosts, no access to loopback/link-local/metadata addresses |
-| Shell injection | No shell or command execution in v1; do not add a shell tool |
-| Prompt injection through tool output | Label external content as data, truncate it, never treat it as instructions; document the boundary |
-| Secret leakage | Environment-only secrets, redact logs, never return tokens or configuration |
-| Protocol corruption on stdio | Never write logs to stdout; test that stdout contains only protocol frames |
-| Unauthorized remote access | Loopback default, mandatory bearer token for non-loopback, Host/Origin validation |
-| Resource exhaustion | Timeouts, output/body caps, rate limits, bounded concurrency |
-| Supply chain | Exact pins, lockfile, dependency audit, CodeQL, secret scan, SBOM |
-| Tool misuse | Read-only tools, clear descriptions, explicit annotations and no destructive actions |
+| Threat                               | Control                                                                                                                     |
+| ------------------------------------ | --------------------------------------------------------------------------------------------------------------------------- |
+| Path traversal / symlink escape      | Resolve the note path against a fixed root, reject `..`, absolute paths and escapes after `realpath`; test all cases        |
+| SSRF                                 | Exact host allowlist, HTTPS by default, no redirects to unlisted hosts, no access to loopback/link-local/metadata addresses |
+| Shell injection                      | No shell or command execution in v1; do not add a shell tool                                                                |
+| Prompt injection through tool output | Label external content as data, truncate it, never treat it as instructions; document the boundary                          |
+| Secret leakage                       | Environment-only secrets, redact logs, never return tokens or configuration                                                 |
+| Protocol corruption on stdio         | Never write logs to stdout; test that stdout contains only protocol frames                                                  |
+| Unauthorized remote access           | Loopback default, mandatory bearer token for non-loopback, Host/Origin validation                                           |
+| Resource exhaustion                  | Timeouts, output/body caps, rate limits, bounded concurrency                                                                |
+| Supply chain                         | Exact pins, lockfile, dependency audit, CodeQL, secret scan, SBOM                                                           |
+| Tool misuse                          | Read-only tools, clear descriptions, explicit annotations and no destructive actions                                        |
 
 The README includes a short threat model and links to the longer document. The
 starter must not imply that an MCP server is safe merely because it is small.
