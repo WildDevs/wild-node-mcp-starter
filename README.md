@@ -1,8 +1,16 @@
 # Wild Node MCP Starter
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![CI](https://github.com/WildDevs/wild-node-mcp-starter/actions/workflows/ci.yml/badge.svg)](https://github.com/WildDevs/wild-node-mcp-starter/actions/workflows/ci.yml)
-[![Discord](https://img.shields.io/badge/Discord-join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.wild-devs.net)
+<div align="center">
+
+<img src="docs/assets/hero-node-mcp.svg" alt="Wild Node MCP Starter banner" width="900">
+
+<p><strong>MCP server. Secure by default.</strong></p>
+
+<a href="https://github.com/WildDevs/wild-node-mcp-starter/actions/workflows/ci.yml"><img src="https://github.com/WildDevs/wild-node-mcp-starter/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+<a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License: MIT"></a>
+<a href="https://discord.wild-devs.net"><img src="https://img.shields.io/badge/Discord-join%20the%20community-5865F2?logo=discord&logoColor=white" alt="Discord"></a>
+
+</div>
 
 A secure, production-minded MCP server template for TypeScript and Node.js.
 
@@ -131,6 +139,16 @@ npm run ci
 The test suite covers protocol behavior, the shared tool contract, path
 containment, SSRF rules, HTTP auth and rate limits. `npm run ci` adds lint,
 formatting, type checking, build and a production dependency audit.
+
+## Wild Starters
+
+Part of the Wild Devs starter series. Each starter is independent, copyable and
+owned by the project that uses it.
+
+- [Wild Agentic Starter](https://github.com/WildDevs/wild-agentic-starter) - one ruleset that every coding agent reads.
+- [Wild Node Starter](https://github.com/WildDevs/wild-node-starter) - a production-minded Node.js and TypeScript stack.
+- [Wild Node MCP Starter](https://github.com/WildDevs/wild-node-mcp-starter) - a secure TypeScript MCP server.
+- [Wild Python MCP Starter](https://github.com/WildDevs/wild-python-mcp-starter) - a secure Python MCP server.
 
 ## Built by Wild Devs
 
